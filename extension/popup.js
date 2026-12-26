@@ -1,15 +1,16 @@
-// = loader.js DEFAULTS. boostThresholdSet: the user moved the slider (it then beats the policy's cfg.boostThreshold);
-// shield: 'auto' (on iff policy.json has cfg.shield) | 'on' | 'off'; statsReset: time of the last "Reset run stats" click
+// The settings popup.
+// DEFAULTS is the same as in loader.js. boostThresholdSet: the user moved the slider, which then beats the policy's own
+// threshold; shield 'auto': on if policy.json has cfg.shield; statsReset: time of the last "Reset run stats" click.
 const DEFAULTS = { autoRespawn: true, hud: true, greedy: true, boostThreshold: 0.5, boostThresholdSet: false, shield: 'auto', statsReset: 0 };
 const TOGGLES = ['autoRespawn', 'greedy', 'hud'];
-const SHIELD_DEFAULTS = { horizon: 0.6, margin: 6 }; // = bot.js SHIELD_DEFAULTS
+const SHIELD_DEFAULTS = { horizon: 0.6, margin: 6 }; // = DEFAULTS in shield.js
 
 const pct = (v) => `${Math.round(Number(v) * 100)}%`;
 const save = async (obj) => {
   try { await chrome.storage.sync.set(obj); } catch (err) { console.error(err); }
 };
 
-// deploy settings bundled with the policy: policy.json "cfg" = {shield: {horizon, margin}, boostThreshold}
+// play settings that come with the policy: here shield {horizon, margin} and boostThreshold matter
 async function policyCfg() {
   try {
     const res = await fetch(chrome.runtime.getURL('policy.json'));
@@ -65,7 +66,7 @@ async function init() {
 
     // safety shield mode
     const pc = cfg.shield;
-    let policyShield = null; // = bot.js activeShield() / shieldParams(): invalid or missing fields take the defaults
+    let policyShield = null; // as in shield.js: invalid or missing fields take the defaults
     if (pc === true || (!!pc && typeof pc === 'object')) {
       const c = typeof pc === 'object' ? pc : {};
       policyShield = {

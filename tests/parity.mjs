@@ -1,5 +1,5 @@
-// Check extension/bot.js against the Python sim dump written by tests/dump_state.py:
-//  1. observation: buildObs() vs sim.obs() on env 0 and dump.far_scenes. bot.js always builds observation v2 (401 =
+// Check the extension's page scripts against the Python sim dump written by tests/dump_state.py:
+//  1. observation: buildObs() vs sim.obs() on env 0 and dump.far_scenes. The extension always builds observation v2 (401 =
 //     v1 298 + far block 103). The v1 block must match to OBS_TOL everywhere. With a v2 dump (sim obs_v2=True) the
 //     known snake / food sets must equal the sim's, the far block must equal the dump's float64 mirror (far_ref) to
 //     OBS_TOL, and it is compared to the sim to the same tolerance: a far feature off by more counts as a BOUNDARY
@@ -30,7 +30,7 @@ const OBS_EPS_PX = 0.05, OBS_EPS_ANG = 1e-5, FLIP_FRAC = 0.01; // far-block boun
 let failed = false;
 const verdict = (ok) => { if (!ok) failed = true; return ok ? 'OK' : 'FAIL'; };
 
-// ---------- load bot.js in a fake page ----------
+// ---------- load the extension in a fake page ----------
 const el = { style: {}, appendChild() {} };
 const intervals = [];
 const ctx = {
@@ -47,17 +47,21 @@ const ctx = {
 };
 ctx.window = ctx;
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(new URL('../extension/bot.js', import.meta.url), 'utf8'), ctx);
+const extension = new URL('../extension/', import.meta.url);
+const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', extension), 'utf8'));
+for (const file of manifest.content_scripts.find((c) => c.world === 'MAIN').js) { // in Chrome's loading order
+  vm.runInContext(fs.readFileSync(new URL(file, extension), 'utf8'), ctx, { filename: file });
+}
 const api = ctx.__slitherRL;
 const tick = (intervals.find((i) => i.fn.name === 'tick') || intervals[0]).fn; // bot.js's control loop
 Object.assign(ctx, { grd: dump.grd, flux_grd: dump.flux_grd, fpsls: dump.fpsls, fmlts: dump.fmlts, foods: dump.foods, slithers: dump.snakes });
 const policyJson = policyPath ? JSON.parse(fs.readFileSync(policyPath, 'utf8')) : null;
 const TAU = Math.PI * 2;
 const adiff = (a, b) => { const d = (((a - b + Math.PI) % TAU) + TAU) % TAU - Math.PI; return Math.abs(d); };
-const SC = 9 * 32; // first scalar of the observation (bot.js SC); SC + 8/9 = sin/cos(prevOff)
+const SC = 9 * 32; // first scalar of the observation (observation.js SCALARS); SC + 8/9 = sin/cos(prevOff)
 
 // ---------- 1 + 2: observation and MLP ----------
-const DIMS = api.dims || { v1: SC + 10, v2: SC + 10 }; // a bot.js from before observation v2 has no dims
+const DIMS = api.dims;
 const V1 = DIMS.v1, V2 = DIMS.v2;
 const FAR_BLOCKS = ['vbody', 'vhead', 'vbig', 'vmass', 'vfood', 'vwall'];
 const FAR_SCALARS = ['cov600', 'cov1200', 'cov2400', 'gap1200', 'gap2400', 'crowd_n', 'crowd_S'];
@@ -288,7 +292,7 @@ function checkTick(label, me, wantSteer, wantOff, prev = 0) {
   if (r.steer !== wantSteer || !(d < (wantSteer >= 16 ? 1e-3 : 1e-6))) dispFail.push(`  ${label}: steer ${r.steer} (want ${wantSteer}), off ${r.off.toFixed(5)} (want ${wantOff.toFixed(5)})`);
 }
 const OFFS = fakePolicy(16, 0).act_offsets;
-for (const pick of [0, 3, 12, 15]) { // old 16-steer policy: unchanged behaviour
+for (const pick of [0, 3, 12, 15]) { // 16-steer policy: fixed offsets only
   api.loadPolicy(fakePolicy(16, pick));
   dump.snakes.slice(0, 4).forEach((me, n) => checkTick(`16-steer pick ${pick} snake ${n}`, me, pick, OFFS[pick]));
 }

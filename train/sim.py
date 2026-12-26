@@ -437,7 +437,6 @@ class SlitherSim:
 
         # collisions
         pts, valid = self.points()
-        P1 = self.P + 1
         sct = self.sct()
         sc = self.sc_of(sct)
         hit_by = self.collide(pts, valid, sc)  # E,N(victim),N(owner of body)
@@ -516,7 +515,6 @@ class SlitherSim:
 
     def drop_pellets(self, dead, pts, valid):
         """Boost pellets: worth PELLET_RET of the score removed, dropped at the tail (one per step at most)."""
-        E, N = self.E, self.N
         m = (self.drop_q > 0) & ~dead
         if self.F_boost == 0:
             return
@@ -708,10 +706,10 @@ class SlitherSim:
         x0, x1 = hcx - V + lim, hcx + V + lim + 1  # integral-image coordinates of our window (end exclusive)
         y0, y1 = hcy - V + lim, hcy + V + lim + 1
 
-        def corner(yy, xx):  # -> [E, N(me), N(other)] = I[other, yy(me), xx(me)]
-            return torch.gather(I, 2, (yy * G1 + xx)[:, None, :].expand(E, N, N)).transpose(1, 2)
+        def corner(table, yy, xx):  # -> [E, N(me), N(other)] = table[other, yy(me), xx(me)]
+            return torch.gather(table, 2, (yy * G1 + xx)[:, None, :].expand(E, N, N)).transpose(1, 2)
 
-        cnt = corner(y1, x1) - corner(y0, x1) - corner(y1, x0) + corner(y0, x0)
+        cnt = corner(I, y1, x1) - corner(I, y0, x1) - corner(I, y1, x0) + corner(I, y0, x0)
         del I
         known = (cnt > 0) & ~torch.eye(N, dtype=torch.bool, device=dev)[None]
         del cnt

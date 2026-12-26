@@ -2,14 +2,14 @@
 usage: python evaluate.py ../extension/policy.json [--opp bot|cutter|encircler|OTHER_POLICY] [--minutes 5]"""
 import argparse, math, torch
 from arena import ArenaSim
-from ppo_model import load_actor, actor_input, sim_obs_kw
+from ppo_model import load_actor, actor_input
 from sim import heuristic_action, cutter_action, encircler_action
 
 
-def small_arena(E, N, dev, actors, seed=0):
+def small_arena(E, N, dev, seed=0):
     """The paper's training arena (480 snakes, radius 14,300) shrunk to N snakes."""
     sim = ArenaSim(E, N, R=14300 * math.sqrt(N / 480), food_density=79e-6, F_dead=3072, F_boost=3072, device=dev, seed=seed,
-                   spawn_big=0.02, **sim_obs_kw(actors))
+                   spawn_big=0.02, obs_v2=True)
     sim.death_drop, sim.big_respawn_p, sim.food_center_pow = 1.0, 0.0, 0.62
     return sim
 
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     pol = load_actor(a.policy).to(dev)
     opp = None if a.opp in scripted else load_actor(a.opp).to(dev)
     E, N, H = a.envs, a.snakes, a.snakes // 2
-    sim, g = small_arena(E, N, dev, [pol, opp], a.seed), torch.Generator(device=dev).manual_seed(a.seed)
+    sim, g = small_arena(E, N, dev, a.seed), torch.Generator(device=dev).manual_seed(a.seed)
     sides = {"policy": slice(0, H), "opponent": slice(H, N)}
     deaths, kills, at_death = dict.fromkeys(sides, 0), dict.fromkeys(sides, 0), {k: [] for k in sides}
 

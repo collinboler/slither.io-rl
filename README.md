@@ -19,6 +19,10 @@ Half of its 283 live games passed 7,300.
 
 ## Watch it play
 
+**No install:** [open the demo in Google Colab](https://colab.research.google.com/github/collinboler/slither.io-rl/blob/main/demo.ipynb) and press Run all. It plays in the simulator.
+
+**The real game:**
+
 1. Download this repo (Code → Download ZIP) and unzip it.
 2. In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `extension` folder.
 3. Open [slither.io](http://slither.io) and press Play. It drives.
@@ -37,7 +41,7 @@ pip install -r requirements.txt
 cd train
 python render.py ../extension/policy.json play.gif --seconds 10   # GIF of the agent in the simulator
 python evaluate.py ../extension/policy.json --minutes 1            # against scripted snakes
-python ppo.py --dry-run --sim arena --obs-v2 --macro-encircle      # a few training steps, as a self-check
+python ppo.py --dry-run                                            # a few training steps, as a self-check
 ```
 
 It starts slow and wins by not dying, so give `evaluate.py` 12 minutes of game time (about 10 real minutes on a laptop) for a fair test. I got an average length of 1,965, against 441 for the scripted snakes.
@@ -69,10 +73,10 @@ Your scores will differ from mine: I started from earlier versions of the agent,
 | Paper | Code |
 |---|---|
 | Simulator | `train/sim.py` (physics, observations, reward), `train/arena.py` (480-snake arena) |
-| Agent | `train/ppo_model.py`, `extension/bot.js` (the same agent in the browser) |
-| Training | `train/ppo.py`, `train/base.sh` |
+| Agent | `train/ppo_model.py`, `extension/` (the same agent in the browser; start at `bot.js`) |
+| Training | `train/ppo.py`, `train/opponents.py`, `train/options.py` (every setting), `train/base.sh` |
 | Human clones | `train/bc_opponents.py` |
-| Fine-tuning on real situations | `train/scene_train.py`, `train/scene_bench.py`, `train/finetune.sh` |
+| Fine-tuning on real situations | `train/scene_envs.py`, `train/scenes.py`, `train/replay.py`, `train/finetune.sh` |
 | Live evaluation | `train/real_eval.py` |
 | Figures and statistics | `paper/analysis/` (`python paper/analysis/stats.py`, `figures.py`) |
 

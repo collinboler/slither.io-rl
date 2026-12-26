@@ -1,0 +1,40 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          pip install numpy pillow matplotlib scipy pyflakes playwright
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Code has no obvious mistakes
+        run: |
+          python -m pyflakes train tests paper/analysis
+          for f in extension/*.js tests/*.mjs; do node --check "$f"; done
+      - name: Training runs end to end
+        run: cd train && python ppo.py --dry-run
+      - name: Cloning human players runs end to end
+        run: cd train && python bc_opponents.py --dry-run
+      - name: The browser agent matches the simulator
+        run: |
+          python tests/dump_state.py extension/policy.json --out /tmp/parity.json
+          node tests/parity.mjs /tmp/parity.json extension/policy.json
+      - name: The trained agent plays
+        run: |
+          cd train
+          python render.py ../extension/policy.json /tmp/play.gif --seconds 3
+          python evaluate.py ../extension/policy.json --minutes 0.5
+      - name: The paper's statistics reproduce
+        run: python paper/analysis/stats.py

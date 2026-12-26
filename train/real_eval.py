@@ -246,14 +246,14 @@ NOT_FACTORS = ("escape",)  # keys of the factors read that are not 0/1 factors (
 
 
 def _norm_factors(f):
-    """{"decode": 0/1, "edge": 0/1, + every other 0/1 factor bot.js reports (fast, ...)} from bot.js's per-life
-    assignment (history() factors or the __slitherRL.factors read), else None (decode and edge are always there)."""
+    """{"decode": 0/1, + every other 0/1 factor bot.js reports (fast, ...)} from bot.js's per-life
+    assignment (history() factors or the __slitherRL.factors read), else None (decode is always there)."""
     if not isinstance(f, dict):
         return None
-    d, e = _flag01(f.get("decode")), _flag01(f.get("edge"))
-    if d is None or e is None:
+    d = _flag01(f.get("decode"))
+    if d is None:
         return None
-    out = {"decode": d, "edge": e}
+    out = {"decode": d}
     for k in sorted(f, key=lambda k: (FACTOR_ORDER.index(k) if k in FACTOR_ORDER else len(FACTOR_ORDER), k)):
         if k in out or k in NOT_FACTORS or not isinstance(k, str):
             continue
@@ -467,7 +467,7 @@ def save_scene(txt, label, game, final_seen, kind="end"):
       since a disconnect shows it too) and game {t, max_len, final, seconds, death tags, ckpt (, factors)} = the game
       line's fields (the line's "t" and the scene file name pair the two).
     Testers share runs/: the scene is written to a private temp file (host, pid, random tag: never
-    a .json.gz name, so scene_bench skips it) and then claimed under its final name in one atomic step (a hard link,
+    a .json.gz name, so scenes.py skips it) and then claimed under its final name in one atomic step (a hard link,
     which fails if the name exists; else an O_EXCL create of the name, then a rename over it), so two testers on one
     label that finish in the same second never write the same file or lose a scene."""
     import gzip, socket, uuid
@@ -504,7 +504,7 @@ def save_scene(txt, label, game, final_seen, kind="end"):
                 try:
                     os.replace(tmp, path)  # an empty placeholder is visible for this rename only
                 except BaseException:
-                    os.remove(path)  # never leave the empty placeholder behind (scene_bench would choke on it)
+                    os.remove(path)  # never leave the empty placeholder behind (scenes.py would choke on it)
                     raise
                 return fn
         raise RuntimeError(f"no free scene name for {stem}")

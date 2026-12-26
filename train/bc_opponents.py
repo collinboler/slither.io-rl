@@ -3,7 +3,7 @@
   python bc_opponents.py              ../runs/opp_rec -> ../runs/bc_opponent.pt
   python bc_opponents.py --dry-run    self-check on synthetic recordings
 Labels: steer = the action whose offset is nearest to the player's wanted heading; boost = the player's inferred boost state."""
-import argparse, copy, glob, json, math, os, re, shutil, sys, tempfile, time
+import argparse, copy, glob, importlib.util, json, math, os, re, shutil, sys, tempfile, time
 from collections import Counter
 
 import numpy as np
@@ -565,7 +565,7 @@ def summary(rep):
     log(f"split by {s['by']}: train {s['train_rows']} rows / {s['train_files']} files / {s['train_groups']} groups, "
         f"val {s['val_rows']} rows / {s['val_files']} files / {s['val_groups']} groups")
     lab = rep["labels"]
-    log(f"steer bins (train freq): " + "  ".join(f"{o:+.2f}:{f:.3f}" for o, f in
+    log("steer bins (train freq): " + "  ".join(f"{o:+.2f}:{f:.3f}" for o, f in
                                                  sorted(zip(ACT_OFFSETS, lab["steer_train_freq"]))))
     log(f"boost rate train {lab['boost_train_rate']:.3f} val {lab['boost_val_rate']:.3f}  ({lab['boost_rule']})")
     if "val" not in rep:
@@ -778,7 +778,6 @@ def dry_run(args):
                       "memoryless: both formats, every row has a boost label")
             if not have_torch:
                 continue
-            import torch
             from ppo_model import Actor
             net = Actor()
             net.load_state_dict(torch.load(a.out, map_location="cpu"))
@@ -831,9 +830,7 @@ def main():
     if args.dry_run:
         sys.exit(dry_run(args))
     if not args.stats_only:
-        try:
-            import torch  # noqa: F401
-        except ImportError:
+        if importlib.util.find_spec("torch") is None:
             sys.exit("training needs torch (use --stats-only or --dry-run without it)")
     run(args, train=not args.stats_only)
 

@@ -3,7 +3,7 @@ usage: python make_scene.py CHECKPOINT.pt   (the shipped policy as a torch check
 import os,sys,torch,time,numpy as np
 here=os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(here,'../../train'))
-from sim import heuristic_action,encircler_action
+from sim import encircler_action
 from arena import ArenaSim
 from ppo_model import load_actor
 torch.manual_seed(0); pol=load_actor(sys.argv[1]); N,H=480,425

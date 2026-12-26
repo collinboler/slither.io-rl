@@ -14,7 +14,7 @@ p.add_argument("--size", type=int, default=480); p.add_argument("--encirclers", 
 a = p.parse_args()
 N, H = 64, 48
 pol = load_actor(a.ckpt).to(dev)
-sim = small_arena(1, N, dev, [pol], seed=7)
+sim = small_arena(1, N, dev, seed=7)
 MACRO = pol.out.out_features - 2 > N_STEER  # 17-steer policy (n_steer = logits - 2 boost logits)
 last = {}  # snake 0's latest steer index (tensor; read only when drawing a 17-steer policy's frame)
 g = torch.Generator(device=dev).manual_seed(2)

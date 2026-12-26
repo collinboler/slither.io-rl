@@ -1,5 +1,6 @@
-// Isolated-world bridge: loads the policy + settings and relays them to bot.js in the page.
-// = popup.js DEFAULTS (only these keys are relayed to bot.js); shield: 'auto' | 'on' | 'off'
+// Passes policy.json and the popup's settings on to bot.js. bot.js runs inside the page, to reach the game's variables,
+// and has no access to the extension's own files and storage; this script has.
+// DEFAULTS is the same as in popup.js.
 const DEFAULTS = { autoRespawn: true, hud: true, greedy: true, boostThreshold: 0.5, boostThresholdSet: false, shield: 'auto', statsReset: 0 };
 let policyPromise = null;
 

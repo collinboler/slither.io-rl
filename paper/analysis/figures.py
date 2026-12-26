@@ -34,7 +34,7 @@ def scene():
     ax.set_xlim(-W, W); ax.set_ylim(-W, W); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([]); [sp.set_visible(True) for sp in ax.spines.values()]; ax.set_title("(b) close-up, agent in blue")
     ax = axs[2]; o = s["obs"][:288].reshape(9, 32); o = np.roll(o / np.maximum(o.max(1, keepdims=True), 1e-6), 16, 1)
     from matplotlib.colors import LinearSegmentedColormap
-    im = ax.imshow(o, aspect="auto", cmap=LinearSegmentedColormap.from_list("b", ["#f4f7fb", BLUE, "#0b3566"]), interpolation="nearest"); ax.set_yticks(range(9), ["body, near", "body, far", "heads", "head threat", "bigger snakes", "food, near", "food, far", "border", "own body"]); ax.yaxis.tick_right(); ax.tick_params(length=0)
+    ax.imshow(o, aspect="auto", cmap=LinearSegmentedColormap.from_list("b", ["#f4f7fb", BLUE, "#0b3566"]), interpolation="nearest"); ax.set_yticks(range(9), ["body, near", "body, far", "heads", "head threat", "bigger snakes", "food, near", "food, far", "border", "own body"]); ax.yaxis.tick_right(); ax.tick_params(length=0)
     ax.set_xticks([0, 8, 16, 24, 31], ["−180°", "−90°", "ahead", "90°", "180°"]); ax.set_title("(c) what the agent sees"); [sp.set_visible(False) for sp in ax.spines.values()]; save(f, "scene")
 
 def ranks():
