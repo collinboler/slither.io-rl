@@ -2,7 +2,7 @@
 
 An AI that taught itself slither.io and now plays real people in your browser.
 
-**Paper:** [Outperforming Existing Slither.io Bots with Sim-to-Real Reinforcement Learning](paper/slitherai-paper.pdf) ([doi:10.13140/RG.2.2.10968.33286](https://doi.org/10.13140/RG.2.2.10968.33286))
+**Paper:** [Outperforming Existing Slither.io Bots with Sim-to-Real Reinforcement Learning](https://doi.org/10.13140/RG.2.2.10968.33286)
 
 ![The agent (green) gets surrounded and escapes](demo.gif)
 
@@ -84,7 +84,7 @@ Your scores will differ from mine: I started from earlier versions of the agent,
 | Human clones | `train/bc_opponents.py` |
 | Fine-tuning on real situations | `train/scene_envs.py`, `train/scenes.py`, `train/replay.py`, `train/finetune.sh` |
 | Live evaluation | `train/real_eval.py` |
-| Figures and statistics | `paper/analysis/` (`python paper/analysis/stats.py`, `figures.py`) |
+| Statistics | `analysis/` (run `python analysis/stats.py`) |
 
 To check that the browser agent matches the simulator (needs Node):
 

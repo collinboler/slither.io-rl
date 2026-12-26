@@ -21,7 +21,7 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Code has no obvious mistakes
         run: |
-          python -m pyflakes train tests paper/analysis
+          python -m pyflakes train tests analysis
           for f in extension/*.js tests/*.mjs; do node --check "$f"; done
       - name: Training runs end to end
         run: cd train && python ppo.py --dry-run
@@ -37,4 +37,4 @@ jobs:
           python render.py ../extension/policy.json /tmp/play.gif --seconds 3
           python evaluate.py ../extension/policy.json --minutes 0.5
       - name: The paper's statistics reproduce
-        run: python paper/analysis/stats.py
+        run: python analysis/stats.py
