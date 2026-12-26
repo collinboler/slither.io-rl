@@ -257,7 +257,7 @@ class SceneTrainer:
 
         def death_rate(which):
             which = which & used
-            return outcome.died[which].double().mean().item()  # nan if there are none
+            return outcome.died[which].float().mean().item()  # nan if there are none
 
         return {"scene_envs": self.n, "scene_files": len(self.lib.scenes), "scene_death_p_death": death_rate(from_death & ~replayed),
                 "scene_death_p_mid": death_rate(~from_death & ~replayed),

@@ -55,16 +55,22 @@ python real_eval.py --games 5
 
 ## Train your own
 
-You need an NVIDIA GPU with about 24 GB of memory. I used an RTX 3090. Lower `--envs` if yours is smaller.
+**Fine-tune my agent.** This starts from the paper's own base agent and human clones, which it downloads for you ([checkpoints](https://github.com/collinboler/slither.io-rl/releases/tag/checkpoints)):
 
 ```bash
-./base.sh                    # 1. self-play in the simulator, writes runs/base/policy.json
-python real_eval.py ../runs/base/policy.json --games 50   # 2. play live games and record them
-python bc_opponents.py       # 3. clone the human players it met, to use as opponents
-./finetune.sh                # 4. fine-tune from situations recorded in live games
+python real_eval.py --games 50   # 1. play live games and record situations to train from
+./finetune.sh                    # 2. fine-tune; the paper's agent is update 75
 ```
 
-To play with your own agent, copy its `policy.json` into `extension/`. Repeat steps 2 to 4 as often as you like.
+**Or start from nothing:**
+
+```bash
+./base.sh                        # 1. self-play in the simulator, writes runs/base/policy.json
+python real_eval.py ../runs/base/policy.json --games 50   # 2. play live games and record them
+python bc_opponents.py           # 3. clone the human players it met, to use as opponents
+```
+
+The paper's settings need an NVIDIA GPU with about 24 GB of memory (I used an RTX 3090). On a smaller GPU or a Mac, add `--envs 4`. To play with your own agent, copy its `policy.json` into `extension/`.
 
 Your scores will differ from mine: I started from earlier versions of the agent, and I didn't include the recordings of other players.
 

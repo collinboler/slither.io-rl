@@ -120,7 +120,7 @@ class Trainer:
             args.clones = kept
         elif args.scene_dir:
             raise SystemExit(f"--scene-dir needs human clones, and {args.clones} does not exist (see bc_opponents.py)")
-        args.scene_actor_bc = args.clones
+        args.scene_actor_bc = args.scene_clones or args.clones
 
     def make_buffers(self):
         T, A = self.args.T, self.streams

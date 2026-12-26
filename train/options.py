@@ -72,6 +72,7 @@ def parse_args():
     sc.add_argument("--scene-reload-min", type=float, default=15.0, help="minutes between scans for new recordings")
     sc.add_argument("--scene-others", choices=("bc", "replay", "mix"), default="mix",
                     help="the other snakes: human clones, a replay of what they really did, or both")
+    sc.add_argument("--scene-clones", default="", help="another clone to drive those snakes (default: --clones)")
     sc.add_argument("--scene-replay-p", type=float, default=0.5, help="share of replayed episodes with 'mix'")
     sc.add_argument("--scene-replay-workers", type=int, default=min(8, max(1, (os.cpu_count() or 2) - 2)))
 
