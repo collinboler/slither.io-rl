@@ -2,7 +2,7 @@
 
 An AI that taught itself slither.io and now plays real people in your browser.
 
-**Paper:** [Outperforming Existing Slither.io Bots with Sim-to-Real Reinforcement Learning](paper/slitherai-paper.pdf) (arXiv soon)
+**Paper:** [Outperforming Existing Slither.io Bots with Sim-to-Real Reinforcement Learning](paper/slitherai-paper.pdf) ([doi:10.13140/RG.2.2.10968.33286](https://doi.org/10.13140/RG.2.2.10968.33286))
 
 ![The agent (green) gets surrounded and escapes](demo.gif)
 
@@ -103,6 +103,7 @@ You're playing against real people, so don't flood servers with bots, and respec
   title  = {Outperforming Existing Slither.io Bots with Sim-to-Real Reinforcement Learning},
   author = {Boler, Collin},
   year   = {2026},
+  doi    = {10.13140/RG.2.2.10968.33286},
   url    = {https://github.com/collinboler/slither.io-rl}
 }
 ```
