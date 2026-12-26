@@ -1,0 +1,9 @@
+# train and simulate
+numpy
+torch
+pillow
+# play live games from Python (then: playwright install chromium)
+playwright
+# paper figures and statistics
+matplotlib
+scipy

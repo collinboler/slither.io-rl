@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    fieldset { border: 0; margin: 6px 0 0; padding: 0; }
+    legend { padding: 0; }
+    .choices { display: flex; gap: 12px; }
+    .choices label { padding: 2px 0; gap: 4px; }
+    .note button { font: inherit; padding: 0 6px; margin-left: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Slither RL Bot</h1>
+  <label><input type="checkbox" id="autoRespawn"> Auto-respawn after death</label>
+  <label><input type="checkbox" id="greedy"> Greedy actions (off = sample)</label>
+  <label><input type="checkbox" id="hud"> Show in-game HUD</label>
+  <label class="slider">Boost only when ≥ <output id="boostThresholdOut">50%</output> sure
+    <input type="range" id="boostThreshold" min="0.5" max="0.95" step="0.05"></label>
+  <p class="note" id="boostNote" hidden><span id="boostNoteText"></span><button type="button" id="boostReset" hidden>Use policy's</button></p>
+  <fieldset aria-describedby="shieldNote">
+    <legend>Safety shield (vetoes moves that would crash)</legend>
+    <div class="choices">
+      <label><input type="radio" name="shield" value="auto"> Auto</label>
+      <label><input type="radio" name="shield" value="on"> On</label>
+      <label><input type="radio" name="shield" value="off"> Off</label>
+    </div>
+  </fieldset>
+  <p class="note" id="shieldNote"></p>
+  <p class="note"><button type="button" id="resetStats">Reset run stats</button> (runs / avg / top in the overlay, per model)</p>
+  <p class="note">The bot drives automatically on <b>slither.io</b> — just press Play. Reload the tab after updating policy.json.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

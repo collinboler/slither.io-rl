@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; --bg: #f6f8fa; --fg: #1b1f24; --muted: #57606a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #11151c; --fg: #e6edf3; --muted: #8b949e; } }
+body { margin: 0; padding: 14px 16px; width: 260px; background: var(--bg); color: var(--fg); font: 13px/1.5 system-ui, sans-serif; }
+h1 { font-size: 15px; margin: 0 0 10px; }
+label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
+kbd { font-size: 11px; border: 1px solid var(--muted); border-radius: 4px; padding: 0 4px; margin-left: auto; }
+.note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+.slider { flex-direction: column; align-items: stretch; gap: 4px; }
+.slider input { width: 100%; }
